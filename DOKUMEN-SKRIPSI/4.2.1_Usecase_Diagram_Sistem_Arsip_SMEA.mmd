@@ -1,0 +1,66 @@
+flowchart LR
+    Admin(["Admin / Petugas TU"])
+    Kepsek(["Kepala Sekolah"])
+    Pemohon(["Pemohon<br/>Siswa Aktif / Alumni"])
+    Publik(["Pengguna Publik<br/>tanpa login"])
+
+    subgraph SYS["Sistem Informasi Pengelolaan Arsip<br/>SMKN 1 Subang"]
+        direction TB
+        UC01([Autentikasi &<br/>Mengelola Profil])
+        UC02([Mengelola<br/>Surat Masuk])
+        UC03([Mengelola<br/>Surat Keluar])
+        UC04([Unggah Berkas Arsip<br/>PDF/JPG/PNG maks. 5 MB])
+        UC05([Memantau Surat<br/>Masuk & Keluar])
+        UC06([Memberikan Disposisi<br/>Surat Masuk])
+        UC07([Menindaklanjuti<br/>Disposisi])
+        UC08([Persetujuan<br/>Surat Keluar])
+        UC09([Mengajukan<br/>Legalisir Online])
+        UC10([Melacak Status Legalisir<br/>Live Tracking])
+        UC11([Melihat<br/>Permohonan Saya])
+        UC12([Memverifikasi &<br/>Memproses Legalisir])
+        UC13([Pengesahan<br/>Legalisir])
+        UC14([Pencarian Arsip<br/>Algoritma KMP])
+        UC15([Laporan, Cetak Agenda<br/>& Log Aktivitas])
+        UC16([Master Data Kategori<br/>& Pengguna])
+        UC17([Import<br/>Arsip Excel])
+        UC18([Verifikasi Dokumen<br/>via QR Code])
+        UC19([Notifikasi WhatsApp<br/>& Catat Riwayat])
+    end
+
+    Admin --> UC01
+    Admin --> UC02
+    Admin --> UC03
+    Admin --> UC07
+    Admin --> UC12
+    Admin --> UC14
+    Admin --> UC15
+    Admin --> UC16
+    Admin --> UC17
+
+    Kepsek --> UC01
+    Kepsek --> UC05
+    Kepsek --> UC06
+    Kepsek --> UC08
+    Kepsek --> UC13
+    Kepsek --> UC14
+    Kepsek --> UC15
+
+    Pemohon --> UC01
+    Pemohon --> UC09
+    Pemohon --> UC10
+    Pemohon --> UC11
+
+    Publik --> UC09
+    Publik --> UC10
+    Publik --> UC18
+
+    UC02 -. "«include»" .-> UC04
+    UC03 -. "«include»" .-> UC04
+    UC09 -. "«include»" .-> UC04
+    UC12 -. "«include»" .-> UC19
+
+    style SYS fill:#F8FAFC,stroke:#1E3A8A,stroke-width:2px
+    style Admin fill:#DBEAFE,stroke:#1E3A8A
+    style Kepsek fill:#DBEAFE,stroke:#1E3A8A
+    style Pemohon fill:#CCFBF1,stroke:#0F766E
+    style Publik fill:#FEF3C7,stroke:#B45309

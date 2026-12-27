@@ -1,0 +1,83 @@
+@startuml 4.2.1_Use_Case_Diagram_Sistem_Arsip_SMEA
+title Use Case Diagram\nSistem Informasi Pengelolaan Arsip SMKN 1 Subang
+left to right direction
+skinparam participantPadding 18
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A8A
+  FontSize 12
+}
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #1E3A8A
+  FontSize 13
+}
+skinparam actorFontSize 12
+skinparam arrowThickness 1
+
+actor "Admin /\nPetugas TU" as Admin
+actor "Kepala Sekolah" as Kepsek
+actor "Pemohon\n(Siswa Aktif / Alumni)" as Pemohon
+actor "Pengguna Publik\n(tanpa login)" as Publik
+
+rectangle "Sistem Informasi Pengelolaan Arsip SMKN 1 Subang" {
+
+  usecase "Autentikasi &\nMengelola Profil" as UC01
+  usecase "Mengelola\nSurat Masuk" as UC02
+  usecase "Mengelola\nSurat Keluar" as UC03
+  usecase "Unggah Berkas Arsip\n(PDF/JPG/PNG, maks. 5 MB)" as UC04
+  usecase "Memantau Surat\nMasuk & Surat Keluar" as UC05
+  usecase "Memberikan Disposisi\nSurat Masuk" as UC06
+  usecase "Menindaklanjuti\nDisposisi" as UC07
+  usecase "Memberikan Persetujuan\nSurat Keluar" as UC08
+  usecase "Mengajukan Legalisir\nOnline" as UC09
+  usecase "Melacak Status Legalisir\n(Live Tracking)" as UC10
+  usecase "Melihat\nPermohonan Saya" as UC11
+  usecase "Memverifikasi &\nMemproses Legalisir" as UC12
+  usecase "Memberikan Pengesahan\nLegalisir" as UC13
+  usecase "Pencarian Arsip\ndengan Algoritma KMP" as UC14
+  usecase "Laporan, Cetak Agenda\n& Log Aktivitas" as UC15
+  usecase "Mengelola Master Data\n(Kategori & Pengguna)" as UC16
+  usecase "Import Arsip Excel" as UC17
+  usecase "Verifikasi Keabsahan Dokumen\nvia QR Code" as UC18
+  usecase "Kirim Notifikasi WhatsApp\n& Catat Riwayat" as UC19
+}
+
+' --- Admin / Petugas TU ---
+Admin --> UC01
+Admin --> UC02
+Admin --> UC03
+Admin --> UC07
+Admin --> UC12
+Admin --> UC14
+Admin --> UC15
+Admin --> UC16
+Admin --> UC17
+
+' --- Kepala Sekolah ---
+Kepsek --> UC01
+Kepsek --> UC05
+Kepsek --> UC06
+Kepsek --> UC08
+Kepsek --> UC13
+Kepsek --> UC14
+Kepsek --> UC15
+
+' --- Pemohon (sudah punya akun) ---
+Pemohon --> UC01
+Pemohon --> UC09
+Pemohon --> UC10
+Pemohon --> UC11
+
+' --- Pengguna Publik (tanpa login) ---
+Publik --> UC09
+Publik --> UC10
+Publik --> UC18
+
+' --- Relasi include ---
+UC02 ..> UC04 : <<include>>
+UC03 ..> UC04 : <<include>>
+UC09 ..> UC04 : <<include>>
+UC12 ..> UC19 : <<include>>
+
+@enduml

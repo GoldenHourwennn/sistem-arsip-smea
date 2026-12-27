@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DisposisiController;
+use App\Http\Controllers\ImportArsipController;
 use App\Http\Controllers\KategoriSuratController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LaporanController;
@@ -78,6 +79,13 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('disposisi/{disposisi}', [DisposisiController::class, 'showAdmin'])->name('disposisi.show');
     Route::patch('disposisi/{disposisi}/status', [DisposisiController::class, 'updateStatus'])->name('disposisi.status');
     Route::get('disposisi/{disposisi}/cetak', [DisposisiController::class, 'cetak'])->name('disposisi.cetak');
+
+    // Modul Import Data Arsip Excel (Surat Masuk & Surat Keluar)
+    Route::get('/import-excel', [ImportArsipController::class, 'index'])->name('import.index');
+    Route::get('/import-excel/template/{jenis}', [ImportArsipController::class, 'downloadTemplate'])->name('import.template');
+    Route::post('/import-excel/preview', [ImportArsipController::class, 'preview'])->name('import.preview');
+    Route::post('/import-excel/proses', [ImportArsipController::class, 'import'])->name('import.proses');
+    Route::delete('/import-excel/batal', [ImportArsipController::class, 'cancelPreview'])->name('import.batal');
 
     // Modul Verifikasi & Pengelolaan Legalisir TU (SRS-P06, SRS-P07)
     Route::get('legalisir', [LegalisirAdminController::class, 'index'])->name('legalisir.index');

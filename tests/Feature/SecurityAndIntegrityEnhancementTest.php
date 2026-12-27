@@ -120,10 +120,11 @@ class SecurityAndIntegrityEnhancementTest extends TestCase
      */
     public function test_applicant_cannot_view_other_applicant_legalisir_idor_protection(): void
     {
+        $rand = rand(1000, 9999);
         $legalisirA = PengajuanLegalisir::create([
             'user_id' => $this->pemohonA->id,
-            'nomor_pengajuan' => 'LEG-202610-0001',
-            'kode_akses' => 'AKSES00001',
+            'nomor_pengajuan' => 'LEG-SEC-A-'.$rand,
+            'kode_akses' => 'AK'.$rand,
             'nama_pemohon' => 'Siswa A',
             'nisn' => '0012345678',
             'nomor_whatsapp' => '081234567890',
@@ -154,10 +155,11 @@ class SecurityAndIntegrityEnhancementTest extends TestCase
         $file = UploadedFile::fake()->create('ijazah.pdf', 200, 'application/pdf');
         $path = $file->storeAs('dokumen-legalisir', 'ijazah.pdf', 'public');
 
+        $rand = rand(1000, 9999);
         $legalisir = PengajuanLegalisir::create([
             'user_id' => $this->pemohonA->id,
-            'nomor_pengajuan' => 'LEG-202610-0002',
-            'kode_akses' => 'AKSES00002',
+            'nomor_pengajuan' => 'LEG-SEC-B-'.$rand,
+            'kode_akses' => 'BK'.$rand,
             'nama_pemohon' => 'Siswa A',
             'nisn' => '0012345678',
             'nomor_whatsapp' => '081234567890',
@@ -267,10 +269,11 @@ class SecurityAndIntegrityEnhancementTest extends TestCase
      */
     public function test_legalisir_state_machine_prevents_illegal_transitions(): void
     {
+        $rand = rand(1000, 9999);
         $legalisir = PengajuanLegalisir::create([
             'user_id' => $this->pemohonA->id,
-            'nomor_pengajuan' => 'LEG-202610-0003',
-            'kode_akses' => 'AKSES00003',
+            'nomor_pengajuan' => 'LEG-SEC-C-'.$rand,
+            'kode_akses' => 'CK'.$rand,
             'nama_pemohon' => 'Siswa A',
             'nisn' => '0012345678',
             'nomor_whatsapp' => '081234567890',
